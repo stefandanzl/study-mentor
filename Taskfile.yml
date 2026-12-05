@@ -1,0 +1,120 @@
+version: '3'
+
+silent: true
+interval: 2s   # groups rapid file changes in watch mode
+
+
+vars:
+  BACKEND_PORT: '8090'
+  FRONTEND_PORT: '5173'
+  COMPOSE: docker compose --progress quiet -f docker-compose.yml
+  CURL: curl -s --max-time 2 -o /dev/null -w '%{http_code}'
+
+
+tasks:
+  setup:
+    cmds:
+      - task: setup:backend
+      - task: setup:frontend
+
+  setup:backend:
+    dir: pocketbase
+    cmds:
+      - go mod download
+
+  setup:frontend:
+    dir: sveltekit
+    cmds:
+      - npm ci
+
+  # native
+  backend:
+    watch: true
+    dir: pocketbase
+    method: none   # never skip as "up to date"
+    sources:
+      - '**/*.go'
+      - go.mod
+      - go.sum
+    cmds:
+      - go build -o /tmp/pb-dev .
+      - /tmp/pb-dev serve --dir=pb_data --http=127.0.0.1:{{.BACKEND_PORT}}
+
+  frontend:
+    dir: sveltekit
+    env:
+      BACKEND_URL: http://localhost:{{.BACKEND_PORT}}
+    cmds:
+      - npm run dev -- --port {{.FRONTEND_PORT}} --strictPort
+
+  dev:
+    deps: [backend:cli, frontend]
+
+  # watch: true only works from the CLI, not via deps, hence the extra call
+  backend:cli:
+    internal: true
+    cmds:
+      - '{{.TASK_EXE}} backend'
+
+  # docker
+  docker:up:
+    cmds:
+      - '{{.COMPOSE}} up -d'
+
+  docker:restart:
+    cmds:
+      - task: docker:down
+      - task: docker:up
+
+  docker:logs:
+    cmds:
+      - '{{.COMPOSE}} logs --tail=20'
+
+  docker:down:
+    cmds:
+      - '{{.COMPOSE}} down'
+
+  # code checks: one line per step, full output only on failure
+  verify:
+    ignore_error: true
+    cmds:
+      - task: quiet
+        vars: { DIR: pocketbase, CMD: go vet ./... }
+      - task: quiet
+        vars: { DIR: pocketbase, CMD: go test ./... }
+      - task: quiet
+        vars: { DIR: sveltekit, CMD: npm run check }
+      - task: quiet
+        vars: { DIR: sveltekit, CMD: npm run lint }
+
+  quiet:
+    internal: true
+    dir: '{{.DIR}}'
+    cmds:
+      - |
+        if out=$({{.CMD}} 2>&1); then
+          echo "{{.CMD}} OK"
+        else
+          echo "$out"; echo "{{.CMD}} FAIL"; exit 1
+        fi
+
+  # checks (both modes)
+  check:backend:
+    vars:
+      STATUS:
+        sh: "{{.CURL}} http://localhost:{{.BACKEND_PORT}}/api/health || true"
+    cmds:
+      - 'echo backend {{if eq .STATUS "200"}}RUNNING{{else}}FAIL{{end}}'
+
+  check:frontend:
+    vars:
+      STATUS:
+        sh: "{{.CURL}} http://localhost:{{.FRONTEND_PORT}}/ || true"
+    cmds:
+      - 'echo frontend {{if eq .STATUS "200"}}RUNNING{{else}}FAIL{{end}}'
+
+  check:
+    ignore_error: true
+    cmds:
+      - task: check:backend
+      - task: check:frontend

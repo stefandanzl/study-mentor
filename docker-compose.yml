@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    volumes:
+      - ./pb_data:/app/pb_data
+    networks: [npm-net]
+
+networks:
+  npm-net:
+    external: true  

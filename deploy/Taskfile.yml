@@ -1,0 +1,26 @@
+version: '3'
+
+silent: true
+
+dotenv:
+  - .env
+
+tasks:
+  deploy:
+    aliases: [up, start, run]
+    cmds:
+      - task: backup
+      - git -C {{.REPO}} pull --ff-only
+      - docker compose up -d --build
+
+  backup:
+    cmds:
+      - cp -r pb_data "backups/{{now | date "2006-01-02_15-04-05"}}__pb_data"
+
+  down:
+    cmds:
+      - docker compose down
+
+  logs:
+    cmds:
+      - docker compose logs --tail=50
