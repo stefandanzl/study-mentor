@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pocketbase": {
+      "command": "uv",
+      "args": ["run", "--directory", "/repos/pocketbase-mcp", "pocketbase-mcp"],
+      "env": {}
+    }
+  }
+}

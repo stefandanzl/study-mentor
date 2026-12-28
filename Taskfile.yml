@@ -12,6 +12,7 @@ vars:
 
 
 tasks:
+################# SETUP #########################
   setup:
     cmds:
       - task: setup:backend
@@ -27,6 +28,7 @@ tasks:
     cmds:
       - npm ci
 
+################### RUN #######################
   # native
   backend:
     watch: true
@@ -56,24 +58,28 @@ tasks:
     cmds:
       - '{{.TASK_EXE}} backend'
 
-  # docker
-  docker:up:
+  pb-mcp:
+    desc: Run local Pocketbase MCP
+    dir: /repos/pocketbase-mcp
     cmds:
-      - '{{.COMPOSE}} up -d'
+      - uv run pocketbase-mcp --http
+
+#################### DOCKER #####################
+  # docker
+  docker:up: '{{.COMPOSE}} up -d'
 
   docker:restart:
     cmds:
       - task: docker:down
       - task: docker:up
 
-  docker:logs:
-    cmds:
-      - '{{.COMPOSE}} logs --tail=20'
+  docker:logs: '{{.COMPOSE}} logs --tail=20'
 
-  docker:down:
-    cmds:
-      - '{{.COMPOSE}} down'
+  docker:down: '{{.COMPOSE}} down'
 
+
+
+####################### CHECKS ########################
   # code checks: one line per step, full output only on failure
   verify:
     ignore_error: true
