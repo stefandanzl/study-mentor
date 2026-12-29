@@ -3,6 +3,7 @@
 
 	import { goto } from '$app/navigation';
 	import { pb } from '$lib/pocketbase';
+	import { formatDateTime } from '$lib/utils';
 
 	let preparations = $state<any[]>([]);
 	let pending = $state(false);
@@ -19,7 +20,7 @@
 	onMount(async () => {
 		try {
 			const data = await pb.collection('preparation').getFullList({
-				sort: '-created',
+				filter: 'deleted = false',
 				expand: 'course',
 			});
 			preparations = data;
@@ -50,7 +51,7 @@
 			daysPerWeek = '5';
 			status = 'geplant';
 			await pb.collection('preparation').getList(1, 100, {
-				sort: '-created',
+				filter: 'deleted = false',
 				expand: 'course',
 			});
 		} catch (e: any) {
@@ -103,7 +104,7 @@
 		try {
 			await pb.collection('preparation').update(id, { deleted: true, source: 'user' });
 			await pb.collection('preparation').getList(1, 100, {
-				sort: '-created',
+				filter: 'deleted = false',
 				expand: 'course',
 			});
 		} catch (e: any) {
@@ -122,7 +123,7 @@
 				<select class="preparations__form-select">
 					<option value="">Select course...</option>
 					{#each preparations as p}
-						<option value={p.course}>{p.course || '—'}</option>
+						<option value={p.expand?.course?.id || p.course}>{p.expand?.course?.title || p.expand?.course?.name || p.course || '—'}</option>
 					{/each}
 				</select>
 			</div>
@@ -219,12 +220,12 @@
 			<tbody>
 				{#each preparations as p}
 					<tr class="preparations__row">
-						<td class="preparations__cell">{p.course?.title || p.course || '-'}</td>
-						<td class="preparations__cell">{p.exam_date || '-'}</td>
+						<td class="preparations__cell">{p.expand?.course?.title || p.course || '-'}</td>
+						<td class="preparations__cell">{formatDateTime(p.exam_date)}</td>
 						<td class="preparations__cell--right">{p.safety_factor}</td>
 						<td class="preparations__cell--right">{p.total_hours}</td>
 						<td class="preparations__cell--right">{p.study_weeks}</td>
-						<td class="preparations__cell">{p.study_start || '-'}</td>
+						<td class="preparations__cell">{formatDateTime(p.study_start) || '-'}</td>
 						<td class="preparations__cell">{p.status}</td>
 						<td class="preparations__cell preparations__cell--actions">
 							<button

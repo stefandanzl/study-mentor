@@ -197,7 +197,7 @@ func init() {
 				for i, courseId := range courseIds {
 					rec := core.NewRecord(colPrep)
 					rec.Set("course", courseId)
-					rec.Set("exam_date", "")
+					rec.Set("exam_date", now.AddDate(0, 0, i%20+15).Format("2006-01-02"))
 					rec.Set("safety_factor", 1.2+float64(i%3)*0.1)
 					rec.Set("hours_per_day", 4+i%3)
 					rec.Set("days_per_week", 5-i%2)

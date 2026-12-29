@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 
 	import InputField from '$lib/components/InputField.svelte';
+	import { seasons, statuses, types } from '$lib/const';
 	import { pb } from '$lib/pocketbase';
 
 	type Course = RecordModel & {
@@ -45,13 +46,9 @@
 	let season = $state('SS');
 	let url = $state('');
 
-	const types = ['VO', 'UE', 'VU', 'KU', 'LU', 'PR'];
-	const statuses = ['done', 'failed', 'planning', 'preparing', 'dropped'];
-	const seasons = ['SS', 'WS'];
-
 	async function loadCourses() {
 		courses = (await pb.collection('course').getFullList({
-			sort: '-created',
+			filter: 'deleted = false',
 			expand: 'curriculum',
 		})) as Course[];
 	}

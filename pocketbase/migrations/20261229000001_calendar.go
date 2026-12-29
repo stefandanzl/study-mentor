@@ -35,6 +35,17 @@ func init() {
 			}
 		}
 
+		// API rules: allow all authenticated users full access (same as other collections)
+		calendarAuthRule := "@request.auth.id != \"\""
+		col.ListRule = &calendarAuthRule
+		col.ViewRule = &calendarAuthRule
+		col.CreateRule = &calendarAuthRule
+		col.UpdateRule = &calendarAuthRule
+		col.DeleteRule = &calendarAuthRule
+		if err := app.Save(col); err != nil {
+			return err
+		}
+
 		// Seed calendar dates from today forward 2 years via recursive CTE
 		now := time.Now().UTC()
 		start := now.Format("2006-01-02")

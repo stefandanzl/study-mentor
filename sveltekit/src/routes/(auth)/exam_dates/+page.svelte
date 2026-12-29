@@ -6,6 +6,7 @@
 	import InputField from '$lib/components/InputField.svelte';
 	import SubmitButton from '$lib/components/SubmitButton.svelte';
 	import { pb } from '$lib/pocketbase';
+	import { formatDateTime } from '$lib/utils';
 
 	type Course = RecordModel & {
 		title: string;
@@ -40,7 +41,7 @@
 	onMount(async () => {
 		try {
 			examDates = (await pb.collection('exam_date').getFullList({
-				sort: '-created',
+				filter: 'deleted = false',
 				expand: 'course',
 			})) as ExamDate[];
 		} catch (e) {
@@ -65,7 +66,7 @@
 			courseId = start = end = register = drop = location = details = '';
 			pending = false;
 			await pb.collection('exam_date').getList(1, 100, {
-				sort: '-created',
+				filter: 'deleted = false',
 				expand: 'course',
 			});
 		} catch (e: any) {
@@ -79,7 +80,7 @@
 		try {
 			await pb.collection('exam_date').update(id, { deleted: true, source: 'user' });
 			examDates = (await pb.collection('exam_date').getFullList({
-				sort: '-created',
+				filter: 'deleted = false',
 				expand: 'course',
 			})) as ExamDate[];
 		} catch (e: any) {
@@ -98,7 +99,7 @@
 				<select id="course" class="exam-dates__form-select" bind:value={courseId}>
 					<option value="">Select course...</option>
 					{#each examDates as ed}
-						<option value={ed.course.id}>{ed.course.title || ed.course.id}</option>
+						<option value={ed.expand?.course?.id || ed.course}>{ed.expand?.course?.title || ed.course}</option>
 					{/each}
 				</select>
 			</div>
@@ -153,19 +154,19 @@
 				{#each examDates as ed (ed.id)}
 					<tr class="exam-dates__row">
 						<td class="exam-dates__cell courses__row-cell">
-							{ed.course?.title || ed.course?.id || '-'}
+							{ed.expand?.course?.title || ed.course || '-'}
 						</td>
 						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
-							>{ed.start_date}</td
+							>{formatDateTime(ed.start_date)}</td
 						>
 						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
-							>{ed.end_date}</td
+							>{formatDateTime(ed.end_date)}</td
 						>
 						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
-							>{ed.register_before || '-'}</td
+							>{formatDateTime(ed.register_before) || '-'}</td
 						>
 						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
-							>{ed.drop_before || '-'}</td
+							>{formatDateTime(ed.drop_before) || '-'}</td
 						>
 						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
 							>{ed.location}</td
