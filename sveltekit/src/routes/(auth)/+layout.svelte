@@ -45,18 +45,9 @@
 			</a>
 		</div>
 		<div class="navbar__right">
-			<a href="/courses" onclick={() => goto('/courses')} class="nav-link">Courses</a>
-			<a
-				href="/exam_dates"
-				onclick={() => goto('/exam_dates')}
-				class="nav-link"
-			>
-				Exam Dates
-			</a>
-			<a href="/preparations" onclick={() => goto('/preparations')} class="nav-link">
-				Preparations
-			</a>
 			<a href="/calendar" onclick={() => goto('/calendar')} class="nav-link">Calendar</a>
+			<a href="/sessions" onclick={() => goto('/sessions')} class="nav-link">Sessions</a>
+			<a href="/courses" onclick={() => goto('/courses')} class="nav-link">Courses</a>
 			<div class="user-email">{authState.user?.email}</div>
 			<button class="theme-toggle" onclick={toggleTheme}>
 				{theme === 'system' ? '🖥️' : theme === 'light' ? '☀️' : '🌙'}
