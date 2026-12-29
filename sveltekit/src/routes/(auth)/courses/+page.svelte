@@ -132,15 +132,15 @@
 		<form onsubmit={createCourse} class="courses__form">
 			<div class="courses__form-group">
 				<label class="courses__form-label">Name</label>
-				<input type="text" class="courses__form-control" bind:value={name} />
+				<input type="text" class="courses__form-value" bind:value={name} />
 			</div>
 			<div class="courses__form-group">
 				<label class="courses__form-label">Title</label>
-				<input type="text" class="courses__form-control" bind:value={title} />
+				<input type="text" class="courses__form-value" bind:value={title} />
 			</div>
 			<div class="courses__form-group">
 				<label class="courses__form-label">Curriculum ID</label>
-				<input type="text" class="courses__form-control" bind:value={curriculum} />
+				<input type="text" class="courses__form-value" bind:value={curriculum} />
 			</div>
 			<div class="courses__form-group">
 				<label class="courses__form-label">Institute</label>
@@ -203,7 +203,7 @@
 				<input type="text" class="courses__form-value" bind:value={url} />
 			</div>
 			<button type="submit" class="courses__form-submit"
-				>{#if pending}Creating...{/if}</button
+				>{#if pending}Creating...{:else}Create Course{/if}</button
 			>
 			{#if error}<p class="courses__form-error">{error}</p>{/if}
 		</form>
@@ -289,7 +289,7 @@
 		margin-bottom: 0.25rem;
 	}
 
-	.courses__form-control {
+	.courses__form-value {
 		width: 100%;
 		padding: 0.5rem 0.75rem;
 		background-color: var(--bg-input);
@@ -300,7 +300,7 @@
 		transition: border-color 0.2s ease;
 	}
 
-	.courses__form-control:focus {
+	.courses__form-value:focus {
 		outline: none;
 		border-color: var(--indigo-main);
 	}

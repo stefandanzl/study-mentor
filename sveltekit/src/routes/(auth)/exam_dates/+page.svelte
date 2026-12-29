@@ -94,8 +94,8 @@
 	<div class="exam-dates__add">
 		<form onsubmit={createExamDate} class="exam-dates__form">
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">Course</label>
-				<select class="exam-dates__form-select">
+				<label for="course" class="exam-dates__form-label">Course</label>
+				<select id="course" class="exam-dates__form-select" bind:value={courseId}>
 					<option value="">Select course...</option>
 					{#each examDates as ed}
 						<option value={ed.course.id}>{ed.course.title || ed.course.id}</option>
@@ -103,31 +103,32 @@
 				</select>
 			</div>
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">Start date</label>
-				<input type="date" class="exam-dates__form-input" bind:value={start} />
+				<!-- svelte-ignore a11y_label_has_associated_control -->
+				<label for="start_date" class="exam-dates__form-label">Start date</label>
+				<input id="start_date" type="date" class="exam-dates__form-input" bind:value={start} />
 			</div>
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">End date</label>
-				<input type="date" class="exam-dates__form-input" bind:value={end} />
+				<label for="end_date" class="exam-dates__form-label">End date</label>
+				<input id="end_date" type="date" class="exam-dates__form-input" bind:value={end} />
 			</div>
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">Register before</label>
-				<input type="date" class="exam-dates__form-input" bind:value={register} />
+				<label for="reg_before" class="exam-dates__form-label">Register before</label>
+				<input id="reg_before" type="date" class="exam-dates__form-input" bind:value={register} />
 			</div>
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">Drop before</label>
-				<input type="date" class="exam-dates__form-input" bind:value={drop} />
+				<label for="drp_before" class="exam-dates__form-label">Drop before</label>
+				<input id="drp_before" type="date" class="exam-dates__form-input" bind:value={drop} />
 			</div>
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">Location</label>
-				<input type="text" class="exam-dates__form-input" bind:value={location} />
+				<label for="loc" class="exam-dates__form-label">Location</label>
+				<input id="loc" type="text" class="exam-dates__form-input" bind:value={location} />
 			</div>
 			<div class="exam-dates__form-group">
-				<label class="exam-dates__form-label">Details</label>
-				<input type="text" class="exam-dates__form-input" bind:value={details} />
+				<label for="det" class="exam-dates__form-label">Details</label>
+				<input id="det" type="text" class="exam-dates__form-input" bind:value={details} />
 			</div>
 			<button type="submit" class="exam-dates__form-submit"
-				>{#if pending}Creating...{/if}</button
+				>{#if pending}Creating...{:else}Create Exam Date{/if}</button
 			>
 			{#if error}<p class="exam-dates__form-error">{error}</p>{/if}
 		</form>
@@ -233,7 +234,19 @@
 		transition: border-color 0.2s ease;
 	}
 
-	.exam-dates__form-input:focus {
+	.exam-dates__form-select {
+		width: 100%;
+		padding: 0.5rem 0.75rem;
+		background-color: var(--bg-input);
+		border: 1px solid var(--border-main);
+		border-radius: 0.375rem;
+		color: var(--text-main);
+		font-size: 0.875rem;
+		cursor: pointer;
+		transition: border-color 0.2s ease;
+	}
+
+	.exam-dates__form-select:focus {
 		outline: none;
 		border-color: var(--indigo-main);
 	}

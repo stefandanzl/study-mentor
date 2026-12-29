@@ -152,7 +152,7 @@
 				</select>
 			</div>
 			<button type="submit" class="preparations__form-submit"
-				>{#if pending}Creating...{/if}</button
+				>{#if pending}Creating...{:else}Create Preparation{/if}</button
 			>
 			{#if error}<p class="preparations__form-error">{error}</p>{/if}
 		</form>
@@ -187,7 +187,7 @@
 				<input type="text" class="preparations__workload-input-field" name="calcSafety" />
 			</div>
 			<button type="submit" class="preparations__workload-submit"
-				>{#if pending}Calculating...{/if}</button
+				>{#if pending}Calculating...{:else}Calculate{/if}</button
 			>
 		</form>
 	</div>
