@@ -39,8 +39,8 @@ tasks:
       - go.mod
       - go.sum
     cmds:
-      - go build -o /tmp/pb-dev .
-      - /tmp/pb-dev serve --dir=pb_data --http=127.0.0.1:{{.BACKEND_PORT}}
+      - go build -o build/pb-dev .
+      - build/pb-dev serve --dir=pb_data --http=127.0.0.1:{{.BACKEND_PORT}}
 
   frontend:
     dir: sveltekit

@@ -1,8 +1,49 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(go build *)",
+      "Bash(npm ls *)",
+      "Bash(npm ci *)",
+      "Bash(curl -s http://localhost:5173/api/health)",
+      "Bash(curl -s http://localhost:5173/_/)",
+      "Bash(curl -s http://localhost:8090/api/collections)",
+      "Bash(go vet *)",
+      "Bash(echo \"EXIT: $?\")",
+      "Bash(npx @sveltejs/mcp list-sections)",
+      "Bash(npx @sveltejs/mcp svelte-autofixer *)",
+      "Bash(npx @sveltejs/mcp get-documentation *)",
+      "Bash(go get *)",
+      "Bash(./build/pb-dev migrate *)",
+      "Bash(npx svelte-check *)",
+      "Bash(curl -s http://localhost:8090/api/health)",
+      "Bash(curl -s http://localhost:8090/api/collections/_superusers/records)",
+      "Bash(sqlite3 *)"
+    ]
+  },
   "mcpServers": {
     "pocketbase": {
       "command": "uv",
-      "args": ["run", "--directory", "/repos/pocketbase-mcp", "pocketbase-mcp"],
+      "args": [
+        "run",
+        "--directory",
+        "/repos/pocketbase-mcp",
+        "pocketbase-mcp"
+      ],
+      "env": {}
+    },
+    "svelte": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@sveltejs/mcp"
+      ]
+    },
+    "gopls": {
+      "type": "stdio",
+      "command": "gopls",
+      "args": [
+        "mcp"
+      ],
       "env": {}
     }
   }
