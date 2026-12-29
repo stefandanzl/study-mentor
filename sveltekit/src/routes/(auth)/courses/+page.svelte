@@ -1,8 +1,9 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { pb } from '$lib/pocketbase';
-	import InputField from '$lib/components/InputField.svelte';
 	import type { RecordModel } from 'pocketbase';
+	import { onMount } from 'svelte';
+
+	import InputField from '$lib/components/InputField.svelte';
+	import { pb } from '$lib/pocketbase';
 
 	type Course = RecordModel & {
 		name: string;
@@ -77,7 +78,19 @@
 				semester_season: season,
 				url,
 			});
-			name = title = curriculum = institute = professors = code = number = ects = sws = difficulty = semester = url = '';
+			name =
+				title =
+				curriculum =
+				institute =
+				professors =
+				code =
+				number =
+				ects =
+				sws =
+				difficulty =
+				semester =
+				url =
+					'';
 			status = 'planning';
 			season = 'SS';
 			await loadCourses();
@@ -112,88 +125,123 @@
 	});
 </script>
 
-<div class="max-w-4xl mx-auto p-6 space-y-8">
-	<h1 class="text-2xl font-bold text-gray-900">Courses</h1>
+<div class="courses">
+	<h1 class="courses__heading">Courses</h1>
 
-	<div class="bg-white p-6 rounded-lg shadow-md space-y-6">
-		<h2 class="text-lg font-semibold text-gray-900">Add Course</h2>
-		<form onsubmit={createCourse} class="grid grid-cols-1 md:grid-cols-2 gap-4">
-			<InputField title="Name" name="name" type="text" value={name} oninput={(v) => name = v} />
-			<InputField title="Title" name="title" type="text" value={title} oninput={(v) => title = v} />
-			<InputField title="Curriculum ID" name="curriculum" type="text" value={curriculum} oninput={(v) => curriculum = v} />
-			<InputField title="Institute" name="institute" type="text" value={institute} oninput={(v) => institute = v} />
-			<InputField title="Professors" name="professors" type="text" value={professors} oninput={(v) => professors = v} />
-			<InputField title="Code" name="code" type="text" value={code} oninput={(v) => code = v} />
-			<InputField title="Number" name="number" type="text" value={number} oninput={(v) => number = v} />
-			<label class="block text-sm font-medium text-gray-700">Type</label>
-			<select
-				name="type"
-				bind:value={type}
-				class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+	<div class="courses__add">
+		<form onsubmit={createCourse} class="courses__form">
+			<div class="courses__form-group">
+				<label class="courses__form-label">Name</label>
+				<input type="text" class="courses__form-control" bind:value={name} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Title</label>
+				<input type="text" class="courses__form-control" bind:value={title} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Curriculum ID</label>
+				<input type="text" class="courses__form-control" bind:value={curriculum} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Institute</label>
+				<input type="text" class="courses__form-value" bind:value={institute} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Professors</label>
+				<input type="text" class="courses__form-value" bind:value={professors} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Code</label>
+				<input type="text" class="courses__form-value" bind:value={code} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Number</label>
+				<input type="text" class="courses__form-value" bind:value={number} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Type</label>
+				<select class="courses__form-select" bind:value={type}>
+					{#each types as t}
+						<option value={t}>{t}</option>
+					{/each}
+				</select>
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">ECTS</label>
+				<input type="text" class="courses__form-value" bind:value={ects} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">SWS</label>
+				<input type="text" class="courses__form-value" bind:value={sws} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Difficulty (1-5)</label>
+				<input type="text" class="courses__form-value" bind:value={difficulty} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Status</label>
+				<select class="courses__form-select" bind:value={status}>
+					{#each statuses as s}
+						<option value={s}>{s}</option>
+					{/each}
+				</select>
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Semester Number</label>
+				<input type="text" class="courses__form-value" bind:value={semester} />
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">Season</label>
+				<select name="season" class="courses__form-select" bind:value={season}>
+					{#each seasons as ss}
+						<option value={ss}>{ss}</option>
+					{/each}
+				</select>
+			</div>
+			<div class="courses__form-group">
+				<label class="courses__form-label">URL</label>
+				<input type="text" class="courses__form-value" bind:value={url} />
+			</div>
+			<button type="submit" class="courses__form-submit"
+				>{#if pending}Creating...{/if}</button
 			>
-				{#each types as t}
-					<option value={t}>{t}</option>
-				{/each}
-			</select>
-			<InputField title="ECTS" name="ects" type="text" value={ects} oninput={(v) => ects = v} />
-			<InputField title="SWS" name="sws" type="text" value={sws} oninput={(v) => sws = v} />
-			<InputField title="Difficulty (1-5)" name="difficulty" type="text" value={difficulty} oninput={(v) => difficulty = v} />
-			<label class="block text-sm font-medium text-gray-700">Status</label>
-			<select
-				name="status"
-				bind:value={status}
-				class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-			>
-				{#each statuses as s}
-					<option value={s}>{s}</option>
-				{/each}
-			</select>
-			<InputField title="Semester Number" name="semester" type="text" value={semester} oninput={(v) => semester = v} />
-			<label class="block text-sm font-medium text-gray-700">Season</label>
-			<select name="season" bind:value={season} class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-				{#each seasons as ss}
-					<option value={ss}>{ss}</option>
-				{/each}
-			</select>
-			<InputField title="URL" name="url" type="text" value={url} oninput={(v) => url = v} />
-			<button type="submit" class="col-span-full">{#if pending}Creating...{/if}</button>
-			{#if error}<p class="text-red-500">{error}</p>{/if}
+			{#if error}<p class="courses__form-error">{error}</p>{/if}
 		</form>
 	</div>
 
-	<div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
-		<h2 class="text-lg font-semibold text-gray-900 mb-4">All Courses</h2>
-		<table class="min-w-full divide-y divide-gray-200">
-			<thead class="bg-gray-50">
+	<div class="courses__table">
+		<h2 class="courses__table-heading">All Courses</h2>
+		<table class="courses__table">
+			<thead>
 				<tr>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Name</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Title</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Code</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">ECTS</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Status</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Type</th>
-					<th class="px-4 py-2 text-right text-sm font-medium text-gray-600">Actions</th>
+					<th class="courses__table-header">Name</th>
+					<th class="courses__table-header">Title</th>
+					<th class="courses__table-header--right">Code</th>
+					<th class="courses__table-header--right">ECTS</th>
+					<th class="courses__table-header--right">Status</th>
+					<th class="courses__table-header--right">Type</th>
+					<th class="courses__table-header--right">Actions</th>
 				</tr>
 			</thead>
-			<tbody class="divide-y divide-gray-200">
+			<tbody>
 				{#each courses as c (c.id)}
-					<tr class="hover:bg-gray-50">
-						<td class="px-4 py-2 text-sm text-gray-900">{c.name}</td>
-						<td class="px-4 py-2 text-sm text-gray-900">{c.title}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{c.code}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{c.ects}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{c.status}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{c.type}</td>
-						<td class="px-4 py-2 text-right text-sm">
+					<tr class="courses__row">
+						<td class="courses__row-cell">{c.name}</td>
+						<td class="courses__row-cell">{c.title}</td>
+						<td class="courses__row-cell">{c.code}</td>
+						<td class="courses__row-cell courses__cell--right">{c.ects}</td>
+						<td class="courses__row-cell courses__cell--right courses__cell--status">{c.status}</td>
+						<td class="courses__row-cell courses__cell--right">{c.type}</td>
+						<td class="courses__row-cell courses__cell--actions">
 							<button
+								class="courses__action-btn courses__action-btn--delete"
 								onclick={() => softDeleteCourse(c.id)}
-								class="text-red-600 hover:text-red-800 text-xs underline"
 							>
 								Soft delete
 							</button>
 							<button
+								class="courses__action-btn courses__action-btn--delete courses__action-btn--delete--hard"
 								onclick={() => deleteCourse(c.id)}
-								class="ml-2 text-red-600 hover:text-red-800 text-xs underline"
 							>
 								Hard delete
 							</button>
@@ -203,7 +251,170 @@
 			</tbody>
 		</table>
 		{#if courses.length === 0}
-			<p class="text-center text-gray-500 mt-4">No courses yet. Add one above.</p>
+			<p class="courses__empty">No courses yet. Add one above.</p>
 		{/if}
 	</div>
 </div>
+
+<style>
+	.courses {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 1.5rem;
+	}
+
+	.courses__heading {
+		font-size: 1.75rem;
+		font-weight: 600;
+		color: var(--text-main);
+		margin-bottom: 1.5rem;
+	}
+
+	.courses__form {
+		background-color: var(--bg-panel);
+		padding: 1.5rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--border-main);
+	}
+
+	.courses__form-group {
+		margin-bottom: 1rem;
+	}
+
+	.courses__form-label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--text-main);
+		margin-bottom: 0.25rem;
+	}
+
+	.courses__form-control {
+		width: 100%;
+		padding: 0.5rem 0.75rem;
+		background-color: var(--bg-input);
+		border: 1px solid var(--border-main);
+		border-radius: 0.375rem;
+		color: var(--text-main);
+		font-size: 0.875rem;
+		transition: border-color 0.2s ease;
+	}
+
+	.courses__form-control:focus {
+		outline: none;
+		border-color: var(--indigo-main);
+	}
+
+	.courses__form-select {
+		width: 100%;
+		padding: 0.5rem 0.75rem;
+		background-color: var(--bg-input);
+		border: 1px solid var(--border-main);
+		border-radius: 0.375rem;
+		color: var(--text-main);
+		cursor: pointer;
+		font-size: 0.875rem;
+	}
+
+	.courses__form-submit {
+		width: 100%;
+		padding: 0.75rem;
+		background-color: var(--indigo-main);
+		color: white;
+		border: none;
+		border-radius: 0.375rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+		margin-top: 1rem;
+	}
+
+	.courses__form-submit:hover {
+		background-color: var(--indigo-hover);
+	}
+
+	.courses__form-error {
+		color: var(--red-main);
+		font-size: 0.875rem;
+		margin-top: 0.5rem;
+	}
+
+	.courses__table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 1.5rem;
+	}
+
+	.courses__table-heading {
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--text-main);
+		margin-bottom: 1rem;
+	}
+
+	.courses__table th {
+		padding: 0.75rem 1rem;
+		background-color: var(--bg-panel);
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--text-muted);
+		text-align: left;
+	}
+
+	.courses__table th:first-child {
+		border-radius: 0.375rem 0 0 0;
+	}
+
+	.courses__table td {
+		padding: 0.75rem 1rem;
+		border-bottom: 1px solid var(--border-main);
+	}
+
+	.courses__row {
+		background-color: var(--bg-panel);
+		transition: background-color 0.2s ease;
+	}
+
+	.courses__row:hover {
+		background-color: var(--bg-panel-hover);
+	}
+
+	.courses__row-cell {
+		padding: 0.75rem 1rem;
+		font-size: 0.875rem;
+		color: var(--text-main);
+	}
+
+	.courses__row-cell--right {
+		text-align: right;
+	}
+
+	.courses__cell--status {
+		color: var(--green-main);
+	}
+
+	.courses__empty {
+		text-align: center;
+		color: var(--text-muted);
+		font-size: 0.875rem;
+		margin-top: 2rem;
+	}
+
+	.courses__action-btn {
+		padding: 0.25rem 0.5rem;
+		border: none;
+		border-radius: 0.25rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.courses__action-btn--delete {
+		color: var(--red-main);
+	}
+
+	.courses__action-btn--delete--hard {
+		margin-left: 0.5rem;
+		color: var(--red-main);
+	}
+</style>

@@ -254,6 +254,28 @@ func init() {
 			}
 		}
 
+		// Set collection access rules — allow all authenticated users full access
+		ruleCollections := []string{
+			"curriculum", "course", "document", "chapter", "exam_date",
+			"requirement", "preparation", "checkpoint", "review", "session",
+			"event", "rotation_slot", "constant",
+		}
+		authRule := "@request.auth.id != \"\""
+		for _, name := range ruleCollections {
+			col, err := app.FindCollectionByNameOrId(name)
+			if err != nil {
+				continue
+			}
+			col.ListRule = &authRule
+			col.ViewRule = &authRule
+			col.CreateRule = &authRule
+			col.UpdateRule = &authRule
+			col.DeleteRule = &authRule
+			if err := app.Save(col); err != nil {
+				return err
+			}
+		}
+
 		return nil
 	}, func(app core.App) error {
 		// down migration — drop all tables in reverse order

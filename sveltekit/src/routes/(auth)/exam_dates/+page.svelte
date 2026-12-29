@@ -1,10 +1,11 @@
 <script lang="ts">
+	import type { RecordModel } from 'pocketbase';
 	import { onMount } from 'svelte';
-	import { pb } from '$lib/pocketbase';
+
+	import { goto } from '$app/navigation';
 	import InputField from '$lib/components/InputField.svelte';
 	import SubmitButton from '$lib/components/SubmitButton.svelte';
-	import { goto } from '$app/navigation';
-	import type { RecordModel } from 'pocketbase';
+	import { pb } from '$lib/pocketbase';
 
 	type Course = RecordModel & {
 		title: string;
@@ -22,7 +23,7 @@
 		source: string;
 	};
 
-	let examDates = $state<ExamDate[]>([]);
+	let examDates = $state<any[]>([]);
 	let pending = $state(false);
 	let error = $state<string | undefined>(undefined);
 
@@ -34,7 +35,7 @@
 	let location = $state('');
 	let details = $state('');
 
-	const types = ['VO', 'UE', 'VU', 'KU', 'LU', 'PR'];
+	const typeOptions = ['VO', 'UE', 'VU', 'KU', 'LU', 'PR'];
 
 	onMount(async () => {
 		try {
@@ -63,7 +64,7 @@
 			});
 			courseId = start = end = register = drop = location = details = '';
 			pending = false;
-			await pb.collection('exam_date').getList(1, 1, {
+			await pb.collection('exam_date').getList(1, 100, {
 				sort: '-created',
 				expand: 'course',
 			});
@@ -87,63 +88,93 @@
 	}
 </script>
 
-<div class="max-w-4xl mx-auto p-6 space-y-8">
-	<h1 class="text-2xl font-bold text-gray-900">Exam Dates</h1>
+<div class="exam-dates">
+	<h1 class="exam-dates__heading">Exam Dates</h1>
 
-	<div class="bg-white p-6 rounded-lg shadow-md space-y-6">
-		<h2 class="text-lg font-semibold text-gray-900">Add Exam Date</h2>
-		<form onsubmit={createExamDate} class="grid grid-cols-1 md:grid-cols-3 gap-4">
-			<label class="block text-sm font-medium text-gray-700">Course</label>
-			<select
-				class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+	<div class="exam-dates__add">
+		<form onsubmit={createExamDate} class="exam-dates__form">
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">Course</label>
+				<select class="exam-dates__form-select">
+					<option value="">Select course...</option>
+					{#each examDates as ed}
+						<option value={ed.course.id}>{ed.course.title || ed.course.id}</option>
+					{/each}
+				</select>
+			</div>
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">Start date</label>
+				<input type="date" class="exam-dates__form-input" bind:value={start} />
+			</div>
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">End date</label>
+				<input type="date" class="exam-dates__form-input" bind:value={end} />
+			</div>
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">Register before</label>
+				<input type="date" class="exam-dates__form-input" bind:value={register} />
+			</div>
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">Drop before</label>
+				<input type="date" class="exam-dates__form-input" bind:value={drop} />
+			</div>
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">Location</label>
+				<input type="text" class="exam-dates__form-input" bind:value={location} />
+			</div>
+			<div class="exam-dates__form-group">
+				<label class="exam-dates__form-label">Details</label>
+				<input type="text" class="exam-dates__form-input" bind:value={details} />
+			</div>
+			<button type="submit" class="exam-dates__form-submit"
+				>{#if pending}Creating...{/if}</button
 			>
-				<option value="">Select a course...</option>
-				{#each examDates as ed}
-					<option value={ed.course.id}>{ed.course.title || ed.course.id}</option>
-				{/each}
-			</select>
-			<InputField title="Start date" name="start" type="date" value={start} oninput={(v) => start = v} />
-			<InputField title="End date" name="end" type="date" value={end} oninput={(v) => end = v} />
-			<InputField title="Register before" name="register" type="date" value={register} oninput={(v) => register = v} />
-			<InputField title="Drop before" name="drop" type="date" value={drop} oninput={(v) => drop = v} />
-			<InputField title="Location" name="location" type="text" value={location} oninput={(v) => location = v} />
-			<InputField title="Details" name="details" type="text" value={details} oninput={(v) => details = v} />
-			<button type="submit" class="col-span-3">{#if pending}Creating...{/if}</button>
-			{#if error}<p class="text-red-500">{error}</p>{/if}
+			{#if error}<p class="exam-dates__form-error">{error}</p>{/if}
 		</form>
 	</div>
 
-	<div class="bg-white p-6 rounded-lg shadow-md overflow-x-auto">
-		<h2 class="text-lg font-semibold text-gray-900 mb-4">All Exam Dates</h2>
-		<table class="min-w-full divide-y divide-gray-200">
-			<thead class="bg-gray-50">
-				<tr>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Course</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Start</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">End</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Register</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Drop</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Location</th>
-					<th class="px-4 py-2 text-left text-sm font-medium text-gray-600">Details</th>
-					<th class="px-4 py-2 text-right text-sm font-medium text-gray-600">Actions</th>
+	<div class="exam-dates__table">
+		<h2 class="exam-dates__table-heading">All Exam Dates</h2>
+		<table class="exam-dates__table">
+			<thead>
+				<tr class="exam-dates__row">
+					<th class="exam-dates__cell">Course</th>
+					<th class="exam-dates__cell">Start</th>
+					<th class="exam-dates__cell--right">End</th>
+					<th class="exam-dates__cell--right">Register</th>
+					<th class="exam-dates__cell--right">Drop</th>
+					<th class="exam-dates__cell">Location</th>
+					<th class="exam-dates__cell">Details</th>
+					<th class="exam-dates__cell--actions">Actions</th>
 				</tr>
 			</thead>
-			<tbody class="divide-y divide-gray-200">
+			<tbody>
 				{#each examDates as ed (ed.id)}
-					<tr class="hover:bg-gray-50">
-						<td class="px-4 py-2 text-sm text-gray-900">
+					<tr class="exam-dates__row">
+						<td class="exam-dates__cell courses__row-cell">
 							{ed.course?.title || ed.course?.id || '-'}
 						</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{ed.start_date}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{ed.end_date}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{ed.register_before || '-'}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{ed.drop_before || '-'}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{ed.location}</td>
-						<td class="px-4 py-2 text-sm text-gray-600">{ed.details}</td>
-						<td class="px-4 py-2 text-right text-sm">
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
+							>{ed.start_date}</td
+						>
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
+							>{ed.end_date}</td
+						>
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
+							>{ed.register_before || '-'}</td
+						>
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
+							>{ed.drop_before || '-'}</td
+						>
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--right"
+							>{ed.location}</td
+						>
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--right">{ed.details}</td
+						>
+						<td class="exam-dates__cell courses__row-cell courses__row-cell--actions">
 							<button
+								class="exam-dates__action-btn exam-dates__action-btn--delete"
 								onclick={() => softDelete(ed.id)}
-								class="text-red-600 hover:text-red-800 text-xs underline"
 							>
 								Soft delete
 							</button>
@@ -153,7 +184,118 @@
 			</tbody>
 		</table>
 		{#if examDates.length === 0}
-			<p class="text-center text-gray-500 mt-4">No exam dates yet. Add one above.</p>
+			<p class="exam-dates__empty">No exam dates yet. Add one above.</p>
 		{/if}
 	</div>
 </div>
+
+<style>
+	.exam-dates {
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 1.5rem;
+	}
+
+	.exam-dates__heading {
+		font-size: 1.5rem;
+		font-weight: 500;
+		color: var(--text-main);
+		margin-bottom: 1rem;
+	}
+
+	.exam-dates__form {
+		background-color: var(--bg-panel);
+		padding: 1.5rem;
+		border-radius: 0.5rem;
+		border: 1px solid var(--border-main);
+	}
+
+	.exam-dates__form-group {
+		margin-bottom: 1rem;
+	}
+
+	.exam-dates__form-label {
+		display: block;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--text-main);
+		margin-bottom: 0.25rem;
+	}
+
+	.exam-dates__form-input {
+		width: 100%;
+		padding: 0.5rem 0.75rem;
+		background-color: var(--bg-input);
+		border: 1px solid var(--border-main);
+		border-radius: 0.375rem;
+		color: var(--text-main);
+		font-size: 0.875rem;
+		transition: border-color 0.2s ease;
+	}
+
+	.exam-dates__form-input:focus {
+		outline: none;
+		border-color: var(--indigo-main);
+	}
+
+	.exam-dates__form-submit {
+		width: 100%;
+		padding: 0.75rem;
+		background-color: var(--indigo-main);
+		color: white;
+		border: none;
+		border-radius: 0.375rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+		cursor: pointer;
+		margin-top: 1rem;
+	}
+
+	.exam-dates__form-submit:hover {
+		background-color: var(--indigo-hover);
+	}
+
+	.exam-dates__form-error {
+		color: var(--red-main);
+		font-size: 0.875rem;
+		margin-top: 0.5rem;
+	}
+
+	.exam-dates__table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 1.5rem;
+	}
+
+	.exam-dates__row {
+		background-color: var(--bg-panel);
+		transition: background-color 0.2s ease;
+	}
+
+	.exam-dates__row:hover {
+		background-color: var(--bg-panel-hover);
+	}
+
+	.exam-dates__cell {
+		padding: 0.5rem 0.75rem;
+		font-size: 0.875rem;
+		color: var(--text-main);
+	}
+
+	.exam-dates__cell--right {
+		text-align: right;
+	}
+
+	.exam-dates__cell--actions {
+		display: flex;
+		justify-content: flex-end;
+		white-space: nowrap;
+	}
+
+	.exam-dates__empty {
+		text-align: center;
+		color: var(--text-muted);
+		font-size: 0.875rem;
+		margin-top: 2rem;
+	}
+</style>

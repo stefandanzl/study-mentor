@@ -224,20 +224,20 @@ func init() {
 		totalEvt, _ := app.CountRecords(colEvt, dbx.NewExp("1=1"))
 		if totalEvt == 0 {
 			eventDates := []string{
-				fmt.Sprintf("2026-03-01"),
-				fmt.Sprintf("2026-04-01"),
-				fmt.Sprintf("2026-05-15"),
-				fmt.Sprintf("2026-06-01"),
+				now.Format("2006-01-02"),
+				now.AddDate(0, 0, 7).Format("2006-01-02"),
+				now.AddDate(0, 0, 14).Format("2006-01-02"),
+				now.AddDate(0, 0, 21).Format("2006-01-02"),
 			}
 			evCount := 0
 			for _, d := range eventDates {
 				rec := core.NewRecord(colEvt)
 				rec.Set("start_date", d)
 				rec.Set("end_date", d)
-				rec.Set("description", fmt.Sprintf("Event on %s", d[:10]))
-				rec.Set("title", fmt.Sprintf("Event %s", d[5:7]))
+				rec.Set("description", fmt.Sprintf("Event on %s", d))
+				rec.Set("title", fmt.Sprintf("Event %s", d[8:]))
 				rec.Set("status", "planned")
-				rec.Set("url", fmt.Sprintf("https://example.com/events/%s", d[:10]))
+				rec.Set("url", fmt.Sprintf("https://example.com/events/%s", d))
 				rec.Set("deleted", false)
 				rec.Set("source", "seed")
 				if err := app.Save(rec); err != nil {
@@ -343,8 +343,8 @@ func init() {
 				number int
 				date   string
 			}{
-				{number: 1, date: "2026-03-15"},
-				{number: 2, date: "2026-04-15"},
+				{number: 1, date: now.AddDate(0, 0, 15).Format("2006-01-02")},
+				{number: 2, date: now.AddDate(0, 0, 45).Format("2006-01-02")},
 			}
 			revCount := 0
 			for i, r := range reviews {
@@ -385,9 +385,9 @@ func init() {
 				rating     int
 				work_type  string
 			}{
-				{start: "2026-03-01", end: "2026-03-07", hours: 10, note: "Intro session", rating: 5, work_type: "reading_script"},
-				{start: "2026-04-01", end: "2026-04-07", hours: 8, note: "Basics review", rating: 4, work_type: "past_papers"},
-				{start: "2026-05-01", end: "2026-05-07", hours: 6, note: "Exam prep", rating: 5, work_type: "exercise_calc"},
+				{start: now.AddDate(0, 0, 1).Format("2006-01-02"), end: now.AddDate(0, 0, 7).Format("2006-01-02"), hours: 10, note: "Intro session", rating: 5, work_type: "reading_script"},
+				{start: now.AddDate(0, 0, 8).Format("2006-01-02"), end: now.AddDate(0, 0, 14).Format("2006-01-02"), hours: 8, note: "Basics review", rating: 4, work_type: "past_papers"},
+				{start: now.AddDate(0, 0, 15).Format("2006-01-02"), end: now.AddDate(0, 0, 21).Format("2006-01-02"), hours: 6, note: "Exam prep", rating: 5, work_type: "exercise_calc"},
 			}
 			sessCount := 0
 			for _, s := range sessionDates {
@@ -426,9 +426,9 @@ func init() {
 				courseId string
 				gesperrt bool
 			}{
-				{datum: "2026-03-01", slot: 1, courseId: "", gesperrt: true},
-				{datum: "2026-03-08", slot: 2, courseId: "", gesperrt: true},
-				{datum: "2026-04-01", slot: 1, courseId: "", gesperrt: true},
+				{datum: now.AddDate(0, 0, 1).Format("2006-01-02"), slot: 1, courseId: "", gesperrt: true},
+				{datum: now.AddDate(0, 0, 8).Format("2006-01-02"), slot: 2, courseId: "", gesperrt: true},
+				{datum: now.AddDate(0, 0, 15).Format("2006-01-02"), slot: 1, courseId: "", gesperrt: true},
 			}
 			rotCount := 0
 			for _, r := range rotationSlots {
@@ -445,6 +445,25 @@ func init() {
 				rotCount++
 			}
 			fmt.Println("✅ seeded", rotCount, "rotation_slot(s)")
+		}
+
+		// --- Seed default user ---
+		usersCol, err := app.FindCollectionByNameOrId("users")
+		if err != nil {
+			return fmt.Errorf("users collection not found: %w", err)
+		}
+		totalUsers, _ := app.CountRecords(usersCol, dbx.NewExp("1=1"))
+		if totalUsers == 0 {
+			rec := core.NewRecord(usersCol)
+			rec.Set("email", "user@example.com")
+			rec.Set("password", "1234567890")
+			rec.Set("emailVisibility", false)
+			rec.Set("deleted", false)
+			rec.Set("source", "seed")
+			if err := app.Save(rec); err != nil {
+				return fmt.Errorf("failed to seed user: %w", err)
+			}
+			fmt.Println("✅ seeded default user")
 		}
 
 		fmt.Println("\n🌱 All hardcoded seed data completed!")
