@@ -50,8 +50,8 @@
 
 	<form onsubmit={createCheckpoint} class="checkpoints__form">
 		<div class="checkpoints__form-group">
-			<label class="checkpoints__form-label">Preparation</label>
-			<select class="checkpoints__form-select" bind:value={preparationId}>
+			<label class="checkpoints__form-label" for="cpnew-preparation">Preparation</label>
+			<select id="cpnew-preparation" class="checkpoints__form-select" bind:value={preparationId}>
 				<option value="">Select preparation...</option>
 				{#each preparations as p}
 					<option value={p.id}>
@@ -61,16 +61,16 @@
 			</select>
 		</div>
 		<div class="checkpoints__form-group">
-			<label class="checkpoints__form-label">Target percent</label>
-			<input type="number" class="checkpoints__form-input" bind:value={targetPercent} min="0" max="100" />
+			<label class="checkpoints__form-label" for="cpnew-target">Target percent</label>
+			<input id="cpnew-target" type="number" class="checkpoints__form-input" bind:value={targetPercent} min="0" max="100" />
 		</div>
 		<div class="checkpoints__form-group">
-			<label class="checkpoints__form-label">Datum</label>
-			<input type="date" class="checkpoints__form-input" bind:value={datum} />
+			<label class="checkpoints__form-label" for="cpnew-datum">Datum</label>
+			<input id="cpnew-datum" type="date" class="checkpoints__form-input" bind:value={datum} />
 		</div>
 		<div class="checkpoints__form-group">
-			<label class="checkpoints__form-label">Achieved</label>
-			<input type="checkbox" bind:checked={achieved} />
+			<label class="checkpoints__form-label" for="cpnew-achieved">Achieved</label>
+			<input id="cpnew-achieved" type="checkbox" bind:checked={achieved} />
 		</div>
 		<button type="submit" class="checkpoints__form-submit"
 			>{#if pending}Creating...{:else}Create Checkpoint{/if}</button

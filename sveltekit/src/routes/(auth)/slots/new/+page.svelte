@@ -49,16 +49,16 @@
 
 	<form onsubmit={createSlot} class="slots__form">
 		<div class="slots__form-group">
-			<label class="slots__form-label">Datum</label>
-			<input type="date" class="slots__form-input" bind:value={datum} />
+			<label class="slots__form-label" for="slotnew-datum">Datum</label>
+			<input id="slotnew-datum" type="date" class="slots__form-input" bind:value={datum} />
 		</div>
 		<div class="slots__form-group">
-			<label class="slots__form-label">Slot number</label>
-			<input type="number" class="slots__form-input" bind:value={slotNumber} min="1" />
+			<label class="slots__form-label" for="slotnew-number">Slot number</label>
+			<input id="slotnew-number" type="number" class="slots__form-input" bind:value={slotNumber} min="1" />
 		</div>
 		<div class="slots__form-group">
-			<label class="slots__form-label">Course</label>
-			<select class="slots__form-select" bind:value={courseId}>
+			<label class="slots__form-label" for="slotnew-course">Course</label>
+			<select id="slotnew-course" class="slots__form-select" bind:value={courseId}>
 				<option value="">Select course...</option>
 				{#each courses as c}
 					<option value={c.id}>{c.title || c.name || c.id}</option>
@@ -66,8 +66,8 @@
 			</select>
 		</div>
 		<div class="slots__form-group">
-			<label class="slots__form-label">Gesperrt</label>
-			<input type="checkbox" bind:checked={gesperrt} />
+			<label class="slots__form-label" for="slotnew-gesperrt">Gesperrt</label>
+			<input id="slotnew-gesperrt" type="checkbox" bind:checked={gesperrt} />
 		</div>
 		<button type="submit" class="slots__form-submit"
 			>{#if pending}Creating...{:else}Create Slot{/if}</button

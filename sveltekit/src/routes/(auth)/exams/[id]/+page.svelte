@@ -3,12 +3,13 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { pb } from '$lib/pocketbase';
+	import { toDateInput, toIsoFromLocal } from '$lib/utils';
 
 	let pending = $state(false);
 	let error = $state<string | undefined>(undefined);
 
 	let id = $derived(page.params.id);
-	let event: any = null;
+	let event = $state<any>(null);
 
 	let courses = $state<any[]>([]);
 	let courseId = $state('');
@@ -32,10 +33,10 @@
 		try {
 			event = await pb.collection('exam_date').getOne(id);
 			courseId = event.course ?? '';
-			start = event.start_date ?? '';
-			end = event.end_date ?? '';
-			register = event.register_before ?? '';
-			drop = event.drop_before ?? '';
+			start = toDateInput(event.start_date ?? '');
+			end = toDateInput(event.end_date ?? '');
+			register = toDateInput(event.register_before ?? '');
+			drop = toDateInput(event.drop_before ?? '');
 			location = event.location ?? '';
 			details = event.details ?? '';
 		} catch (e: any) {
@@ -50,10 +51,10 @@
 		try {
 			await pb.collection('exam_date').update(id!, {
 				course: courseId || undefined,
-				start_date: start,
-				end_date: end,
-				register_before: register || undefined,
-				drop_before: drop || undefined,
+					start_date: toIsoFromLocal(start),
+					end_date: toIsoFromLocal(end),
+					register_before: toIsoFromLocal(register),
+					drop_before: toIsoFromLocal(drop),
 				location,
 				details,
 			});
@@ -84,8 +85,8 @@
 	{#if event}
 		<form onsubmit={updateExamDate} class="exams__form">
 			<div class="exams__form-group">
-				<label class="exams__form-label">Course</label>
-				<select class="exams__form-select" bind:value={courseId}>
+				<label class="exams__form-label" for="exam-course">Course</label>
+				<select id="exam-course" class="exams__form-select" bind:value={courseId}>
 					<option value="">Select course...</option>
 					{#each courses as c}
 						<option value={c.id}>{c.title || c.name}</option>
@@ -93,28 +94,28 @@
 				</select>
 			</div>
 			<div class="exams__form-group">
-				<label class="exams__form-label">Start date</label>
-				<input type="date" class="exams__form-input" bind:value={start} />
+				<label class="exams__form-label" for="exam-start">Start date</label>
+				<input id="exam-start" type="date" class="exams__form-input" bind:value={start} />
 			</div>
 			<div class="exams__form-group">
-				<label class="exams__form-label">End date</label>
-				<input type="date" class="exams__form-input" bind:value={end} />
+				<label class="exams__form-label" for="exam-end">End date</label>
+				<input id="exam-end" type="date" class="exams__form-input" bind:value={end} />
 			</div>
 			<div class="exams__form-group">
-				<label class="exams__form-label">Register before</label>
-				<input type="date" class="exams__form-input" bind:value={register} />
+				<label class="exams__form-label" for="exam-register">Register before</label>
+				<input id="exam-register" type="date" class="exams__form-input" bind:value={register} />
 			</div>
 			<div class="exams__form-group">
-				<label class="exams__form-label">Drop before</label>
-				<input type="date" class="exams__form-input" bind:value={drop} />
+				<label class="exams__form-label" for="exam-drop">Drop before</label>
+				<input id="exam-drop" type="date" class="exams__form-input" bind:value={drop} />
 			</div>
 			<div class="exams__form-group">
-				<label class="exams__form-label">Location</label>
-				<input type="text" class="exams__form-input" bind:value={location} />
+				<label class="exams__form-label" for="exam-location">Location</label>
+				<input id="exam-location" type="text" class="exams__form-input" bind:value={location} />
 			</div>
 			<div class="exams__form-group">
-				<label class="exams__form-label">Details</label>
-				<input type="text" class="exams__form-input" bind:value={details} />
+				<label class="exams__form-label" for="exam-details">Details</label>
+				<input id="exam-details" type="text" class="exams__form-input" bind:value={details} />
 			</div>
 			<div class="exams__form-actions">
 				<button type="submit" class="exams__form-submit"
@@ -126,7 +127,7 @@
 		</form>
 	{:else}
 		<p class="exams__empty">Loading exam date…</p>
-	{/if>
+	{/if}
 </div>
 
 <style>

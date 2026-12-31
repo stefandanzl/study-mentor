@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { pb } from '$lib/pocketbase';
-	import { formatDateTime } from '$lib/utils';
+	import { formatDate, formatDateTime } from '$lib/utils';
 	import { goto } from '$app/navigation';
 
 	// Day view hours: start at 08:00, end at 22:00
@@ -92,7 +92,7 @@
 </script>
 
 <div class="calendar">
-	<h1 class="calendar__heading">Day: {date}</h1>
+	<h1 class="calendar__heading">Day: {formatDate(date)}</h1>
 
 	{#if error}<p class="calendar__error">{error}</p>{/if}
 

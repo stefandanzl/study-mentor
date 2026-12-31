@@ -55,8 +55,8 @@
 
 	<form onsubmit={createExamDate} class="exams__form">
 		<div class="exams__form-group">
-			<label class="exams__form-label">Course</label>
-			<select class="exams__form-select" bind:value={courseId}>
+			<label class="exams__form-label" for="new-exam-course">Course</label>
+			<select id="new-exam-course" class="exams__form-select" bind:value={courseId}>
 				<option value="">Select course...</option>
 				{#each courses as c}
 					<option value={c.id}>{c.title || c.name}</option>
@@ -64,16 +64,16 @@
 			</select>
 		</div>
 		<div class="exams__form-group">
-			<label class="exams__form-label">Start date</label>
-			<input type="date" class="exams__form-input" bind:value={start} />
+			<label class="exams__form-label" for="new-exam-start">Start date</label>
+			<input id="new-exam-start" type="date" class="exams__form-input" bind:value={start} />
 		</div>
 		<div class="exams__form-group">
-			<label class="exams__form-label">End date</label>
-			<input type="date" class="exams__form-input" bind:value={end} />
+			<label class="exams__form-label" for="new-exam-end">End date</label>
+			<input id="new-exam-end" type="date" class="exams__form-input" bind:value={end} />
 		</div>
 		<div class="exams__form-group">
-			<label class="exams__form-label">Register before</label>
-			<input type="date" class="exams__form-input" bind:value={register} />
+			<label class="exams__form-label" for="new-exam-register">Register before</label>
+			<input id="new-exam-register" type="date" class="exams__form-input" bind:value={register} />
 		</div>
 		<div class="exams__form-group">
 			<label class="exams__form-label">Drop before</label>

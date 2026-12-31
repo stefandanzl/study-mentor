@@ -47,24 +47,24 @@
 
 	<form onsubmit={createEvent} class="events__form">
 		<div class="events__form-group">
-			<label class="events__form-label">Title</label>
-			<input type="text" class="events__form-input" bind:value={title} />
+			<label class="events__form-label" for="new-event-title">Title</label>
+			<input id="new-event-title" type="text" class="events__form-input" bind:value={title} />
 		</div>
 		<div class="events__form-group">
-			<label class="events__form-label">Start date/time</label>
-			<input type="datetime-local" class="events__form-input" bind:value={start} />
+			<label class="events__form-label" for="new-event-start">Start date/time</label>
+			<input id="new-event-start" type="datetime-local" class="events__form-input" bind:value={start} />
 		</div>
 		<div class="events__form-group">
-			<label class="events__form-label">End date/time</label>
-			<input type="datetime-local" class="events__form-input" bind:value={end} />
+			<label class="events__form-label" for="new-event-end">End date/time</label>
+			<input id="new-event-end" type="datetime-local" class="events__form-input" bind:value={end} />
 		</div>
 		<div class="events__form-group">
-			<label class="events__form-label">Description</label>
-			<textarea class="events__form-textarea" bind:value={description} rows="3"></textarea>
+			<label class="events__form-label" for="new-event-description">Description</label>
+			<textarea id="new-event-description" class="events__form-textarea" bind:value={description} rows="3"></textarea>
 		</div>
 		<div class="events__form-group">
-			<label class="events__form-label">Status</label>
-			<select class="events__form-select" bind:value={status}>
+			<label class="events__form-label" for="new-event-status">Status</label>
+			<select id="new-event-status" class="events__form-select" bind:value={status}>
 				<option value="planned">Planned</option>
 				<option value="ongoing">Ongoing</option>
 				<option value="completed">Completed</option>

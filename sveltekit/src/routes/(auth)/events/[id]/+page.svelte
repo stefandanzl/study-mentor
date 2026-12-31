@@ -1,14 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { pb } from '$lib/pocketbase';
-	import { formatDateTime } from '$lib/utils';
+	import { formatDateTime, toDateTimeLocalInput, toIsoFromLocal } from '$lib/utils';
 
 	let pending = $state(false);
 	let error = $state<string | undefined>(undefined);
 
-	let event: any = null;
+	let event = $state<any>(null);
 
 	let title = $state('');
 	let start = $state('');
@@ -26,8 +25,8 @@
 		try {
 			event = await pb.collection('event').getOne(id);
 			title = event.title ?? '';
-			start = event.start_date ?? '';
-			end = event.end_date ?? '';
+			start = toDateTimeLocalInput(event.start_date ?? '');
+			end = toDateTimeLocalInput(event.end_date ?? '');
 			description = event.description ?? '';
 			status = event.status ?? 'planned';
 		} catch (e: any) {
@@ -37,10 +36,8 @@
 		}
 	}
 
-	$: if (id) loadEvent();
-
-	onMount(() => {
-		loadEvent();
+	$effect(() => {
+		if (id) loadEvent();
 	});
 
 	async function updateEvent(e: SubmitEvent) {
@@ -50,8 +47,8 @@
 		try {
 			await pb.collection('event').update(id!, {
 				title,
-				start_date: start,
-				end_date: end,
+				start_date: toIsoFromLocal(start),
+				end_date: toIsoFromLocal(end),
 				description,
 				status,
 			});
@@ -82,24 +79,24 @@
 	{#if event}
 		<form onsubmit={updateEvent} class="events__form">
 			<div class="events__form-group">
-				<label class="events__form-label">Title</label>
-				<input type="text" class="events__form-input" bind:value={title} />
+				<label class="events__form-label" for="event-title">Title</label>
+				<input id="event-title" type="text" class="events__form-input" bind:value={title} />
 			</div>
 			<div class="events__form-group">
-				<label class="events__form-label">Start date/time</label>
-				<input type="datetime-local" class="events__form-input" bind:value={start} />
+				<label class="events__form-label" for="event-start">Start date/time</label>
+				<input id="event-start" type="datetime-local" class="events__form-input" bind:value={start} />
 			</div>
 			<div class="events__form-group">
-				<label class="events__form-label">End date/time</label>
-				<input type="datetime-local" class="events__form-input" bind:value={end} />
+				<label class="events__form-label" for="event-end">End date/time</label>
+				<input id="event-end" type="datetime-local" class="events__form-input" bind:value={end} />
 			</div>
 			<div class="events__form-group">
-				<label class="events__form-label">Description</label>
-				<textarea class="events__form-textarea" bind:value={description} rows="3"></textarea>
+				<label class="events__form-label" for="event-description">Description</label>
+				<textarea id="event-description" class="events__form-textarea" bind:value={description} rows="3"></textarea>
 			</div>
 			<div class="events__form-group">
-				<label class="events__form-label">Status</label>
-				<select class="events__form-select" bind:value={status}>
+				<label class="events__form-label" for="event-status">Status</label>
+				<select id="event-status" class="events__form-select" bind:value={status}>
 					<option value="planned">Planned</option>
 					<option value="ongoing">Ongoing</option>
 					<option value="completed">Completed</option>

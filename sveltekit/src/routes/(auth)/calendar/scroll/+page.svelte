@@ -177,7 +177,14 @@
 						{#if row.events.length > 0}
 							<ul class="calendar__list">
 								{#each row.events as e}
-									<li class="calendar__list-item calendar__list-item--event">{e.title}</li>
+									<li>
+										<a
+											href="/events/{e.id}"
+											class="calendar__list-item calendar__list-item--event calendar__list-link"
+										>
+											{e.title}
+										</a>
+									</li>
 								{/each}
 							</ul>
 						{:else}

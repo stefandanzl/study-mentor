@@ -25,3 +25,20 @@ export function parseDateInput(value: string): string | undefined {
 	const d = dayjs(value, 'DD.MM.YYYY', true);
 	return d.isValid() ? d.format('YYYY-MM-DD') : undefined;
 }
+
+export function toDateTimeLocalInput(value: string | undefined | null): string {
+	if (!value) return '';
+	const d = dayjs(value);
+	return d.isValid() ? d.format('YYYY-MM-DDTHH:mm') : String(value);
+}
+
+export function toDateInput(value: string | undefined | null): string {
+	if (!value) return '';
+	const d = dayjs(value);
+	return d.isValid() ? d.format('YYYY-MM-DD') : String(value);
+}
+
+export function toIsoFromLocal(value: string | undefined | null): string | undefined {
+	if (!value) return undefined;
+	return dayjs(value).toISOString();
+}

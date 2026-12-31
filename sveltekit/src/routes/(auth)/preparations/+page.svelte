@@ -85,8 +85,8 @@
 	<div class="preparations__add">
 		<form onsubmit={createPreparation} class="preparations__form">
 			<div class="preparations__form-group">
-				<label class="preparations__form-label">Course</label>
-				<select class="preparations__form-select" bind:value={courseId}>
+				<label class="preparations__form-label" for="prep-course">Course</label>
+				<select id="prep-course" class="preparations__form-select" bind:value={courseId}>
 					<option value="">Select course...</option>
 					{#each courses as c}
 						<option value={c.id}>{c.title || c.name || c.id}</option>
@@ -94,24 +94,24 @@
 				</select>
 			</div>
 			<div class="preparations__form-group">
-				<label class="preparations__form-label">Exam date</label>
-				<input type="date" class="preparations__form-input" bind:value={examDate} />
+				<label class="preparations__form-label" for="prep-exam-date">Exam date</label>
+				<input id="prep-exam-date" type="date" class="preparations__form-input" bind:value={examDate} />
 			</div>
 			<div class="preparations__form-group">
-				<label class="preparations__form-label">Safety factor</label>
-				<input type="text" class="preparations__form-input" bind:value={safetyFactor} />
+				<label class="preparations__form-label" for="prep-safety">Safety factor</label>
+				<input id="prep-safety" type="text" class="preparations__form-input" bind:value={safetyFactor} />
 			</div>
 			<div class="preparations__form-group">
-				<label class="preparations__form-label">Hours/day</label>
-				<input type="text" class="preparations__form-input" bind:value={hoursPerDay} />
+				<label class="preparations__form-label" for="prep-hours-day">Hours/day</label>
+				<input id="prep-hours-day" type="text" class="preparations__form-input" bind:value={hoursPerDay} />
 			</div>
 			<div class="preparations__form-group">
-				<label class="preparations__form-label">Days/week</label>
-				<input type="text" class="preparations__form-input" bind:value={daysPerWeek} />
+				<label class="preparations__form-label" for="prep-days-week">Days/week</label>
+				<input id="prep-days-week" type="text" class="preparations__form-input" bind:value={daysPerWeek} />
 			</div>
 			<div class="preparations__form-group">
-				<label class="preparations__form-label">Status</label>
-				<select class="preparations__form-select" bind:value={status}>
+				<label class="preparations__form-label" for="prep-status">Status</label>
+				<select id="prep-status" class="preparations__form-select" bind:value={status}>
 					<option value="geplant">Geplant</option>
 					<option value="laufend">Laufend</option>
 					<option value="bestanden">Bestanden</option>

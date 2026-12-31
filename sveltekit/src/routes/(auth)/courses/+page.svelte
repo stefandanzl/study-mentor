@@ -128,76 +128,76 @@
 	<div class="courses__add">
 		<form onsubmit={createCourse} class="courses__form">
 			<div class="courses__form-group">
-				<label class="courses__form-label">Name</label>
-				<input type="text" class="courses__form-value" bind:value={name} />
+				<label class="courses__form-label" for="cr-name">Name</label>
+				<input id="cr-name" type="text" class="courses__form-value" bind:value={name} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Title</label>
-				<input type="text" class="courses__form-value" bind:value={title} />
+				<label class="courses__form-label" for="cr-title">Title</label>
+				<input id="cr-title" type="text" class="courses__form-value" bind:value={title} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Curriculum ID</label>
-				<input type="text" class="courses__form-value" bind:value={curriculum} />
+				<label class="courses__form-label" for="cr-curriculum">Curriculum ID</label>
+				<input id="cr-curriculum" type="text" class="courses__form-value" bind:value={curriculum} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Institute</label>
-				<input type="text" class="courses__form-value" bind:value={institute} />
+				<label class="courses__form-label" for="cr-institute">Institute</label>
+				<input id="cr-institute" type="text" class="courses__form-value" bind:value={institute} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Professors</label>
-				<input type="text" class="courses__form-value" bind:value={professors} />
+				<label class="courses__form-label" for="cr-professors">Professors</label>
+				<input id="cr-professors" type="text" class="courses__form-value" bind:value={professors} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Code</label>
-				<input type="text" class="courses__form-value" bind:value={code} />
+				<label class="courses__form-label" for="cr-code">Code</label>
+				<input id="cr-code" type="text" class="courses__form-value" bind:value={code} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Number</label>
-				<input type="text" class="courses__form-value" bind:value={number} />
+				<label class="courses__form-label" for="cr-number">Number</label>
+				<input id="cr-number" type="text" class="courses__form-value" bind:value={number} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Type</label>
-				<select class="courses__form-select" bind:value={type}>
+				<label class="courses__form-label" for="cr-type">Type</label>
+				<select id="cr-type" class="courses__form-select" bind:value={type}>
 					{#each types as t}
 						<option value={t}>{t}</option>
 					{/each}
 				</select>
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">ECTS</label>
-				<input type="text" class="courses__form-value" bind:value={ects} />
+				<label class="courses__form-label" for="cr-ects">ECTS</label>
+				<input id="cr-ects" type="text" class="courses__form-value" bind:value={ects} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">SWS</label>
-				<input type="text" class="courses__form-value" bind:value={sws} />
+				<label class="courses__form-label" for="cr-sws">SWS</label>
+				<input id="cr-sws" type="text" class="courses__form-value" bind:value={sws} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Difficulty (1-5)</label>
-				<input type="text" class="courses__form-value" bind:value={difficulty} />
+				<label class="courses__form-label" for="cr-difficulty">Difficulty (1-5)</label>
+				<input id="cr-difficulty" type="text" class="courses__form-value" bind:value={difficulty} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Status</label>
-				<select class="courses__form-select" bind:value={status}>
+				<label class="courses__form-label" for="cr-status">Status</label>
+				<select id="cr-status" class="courses__form-select" bind:value={status}>
 					{#each statuses as s}
 						<option value={s}>{s}</option>
 					{/each}
 				</select>
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Semester Number</label>
-				<input type="text" class="courses__form-value" bind:value={semester} />
+				<label class="courses__form-label" for="cr-semester">Semester Number</label>
+				<input id="cr-semester" type="text" class="courses__form-value" bind:value={semester} />
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">Season</label>
-				<select name="season" class="courses__form-select" bind:value={season}>
+				<label class="courses__form-label" for="cr-season">Season</label>
+				<select id="cr-season" class="courses__form-select" bind:value={season}>
 					{#each seasons as ss}
 						<option value={ss}>{ss}</option>
 					{/each}
 				</select>
 			</div>
 			<div class="courses__form-group">
-				<label class="courses__form-label">URL</label>
-				<input type="text" class="courses__form-value" bind:value={url} />
+				<label class="courses__form-label" for="cr-url">URL</label>
+				<input id="cr-url" type="text" class="courses__form-value" bind:value={url} />
 			</div>
 			<button type="submit" class="courses__form-submit"
 				>{#if pending}Creating...{:else}Create Course{/if}</button
